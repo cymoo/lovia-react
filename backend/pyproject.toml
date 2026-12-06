@@ -5,7 +5,7 @@ description = "The lovia web chat UI, extended with React pages (Vite + Tailwind
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
-    "lovia[web]>=0.9.352",
+    "lovia[web]>=0.9.369",
     "python-dotenv>=1",
 ]
 
