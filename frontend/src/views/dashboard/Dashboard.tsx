@@ -99,7 +99,7 @@ export function Dashboard(_: ViewProps) {
                 <button
                   key={run.run_id}
                   type="button"
-                  onClick={() => lovia.openSession(run.session_id)}
+                  onClick={() => lovia.openChat(run.session_id)}
                   className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left hover:bg-accent"
                 >
                   <span className="truncate">{titleOf(run.session_id)}</span>
@@ -140,12 +140,12 @@ export function Dashboard(_: ViewProps) {
                   <TableRow
                     key={run.run_id}
                     className={run.session_id ? 'cursor-pointer' : undefined}
-                    onClick={() => run.session_id && lovia.openSession(run.session_id)}
+                    onClick={() => run.session_id && lovia.openChat(run.session_id)}
                   >
                     <TableCell className="text-muted-foreground">
                       {fmt.time(run.started_at)}
                     </TableCell>
-                    <TableCell className="max-w-64 truncate" title={run.error ?? undefined}>
+                    <TableCell className="max-w-64 truncate" title={run.error?.message}>
                       {titleOf(run.session_id)}
                     </TableCell>
                     <TableCell className="font-mono text-xs">{run.source}</TableCell>

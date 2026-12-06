@@ -61,7 +61,7 @@ generates one per start and prints the UI link carrying it. As an ASGI app (from
 Inside a view, `@/lib/lovia` gives typed access to the page:
 `useLoviaState()` (chat on screen, theme, language, busy), `useLoviaEvent()`,
 `apiJson()` for lovia's [HTTP API](https://github.com/cymoo/lovia/blob/main/docs/en/http-api.md)
-or your own routes, and `lovia.send / setDraft / newChat / openSession /
+or your own routes, and `lovia.send / setDraft / newChat / openChat /
 toast`. Sub-pages live in the URL as `?view=<id>/<path>` (`ViewProps.path`).
 
 ## Styling

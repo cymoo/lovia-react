@@ -59,7 +59,7 @@ cd backend && uv run lovia-react     # 直接使用构建产物，运行时不�
 在 view 中，可以通过 `@/lib/lovia` 以带类型的方式访问页面能力：
 `useLoviaState()`（当前对话、主题、语言、是否运行中）、`useLoviaEvent()`、
 用于调用 lovia [HTTP API](https://github.com/cymoo/lovia/blob/main/docs/zh/http-api.md)
-或自定义路由的 `apiJson()`，以及 `lovia.send / setDraft / newChat / openSession /
+或自定义路由的 `apiJson()`，以及 `lovia.send / setDraft / newChat / openChat /
 toast`。子页面通过 URL 表示：`?view=<id>/<path>`（即 `ViewProps.path`）。
 
 ## 样式

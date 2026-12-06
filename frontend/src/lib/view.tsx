@@ -18,7 +18,7 @@ export interface ViewProps {
  * so every draw is a fresh root (state that must survive a path change
  * belongs in the URL or the query cache).
  */
-export function reactView(title: string, Component: ComponentType<ViewProps>): View {
+export function reactView(title: string, Component: ComponentType<ViewProps>): LoviaView {
   return {
     title,
     render(el, ctx) {

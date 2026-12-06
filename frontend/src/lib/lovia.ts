@@ -6,7 +6,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 export const lovia: LoviaApi = window.lovia;
 
 // Every event that can change `lovia.state`.
-const STATE_EVENTS = ['session', 'agent', 'run-start', 'run-end', 'theme', 'view'] as const;
+const STATE_EVENTS = ['chat', 'agent', 'run-start', 'run-end', 'theme', 'view'] as const;
 
 // `lovia.state` hands out a fresh frozen object per read, so cache it:
 // useSyncExternalStore needs a stable snapshot between changes.

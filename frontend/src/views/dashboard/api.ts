@@ -13,7 +13,7 @@ export interface RunRecord {
   agent: string | null;
   source: string;
   status: RunStatus;
-  error: string | null;
+  error: { message: string; code: string } | null;
   started_at: number;
   finished_at: number | null;
   usage: Record<string, number> | null;
