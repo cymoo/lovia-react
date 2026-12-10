@@ -5,21 +5,15 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 export const lovia: LoviaApi = window.lovia;
 
-// Every event that can change `lovia.state`.
-const STATE_EVENTS = ['chat', 'agent', 'run-start', 'run-end', 'theme', 'view'] as const;
-
 // `lovia.state` hands out a fresh frozen object per read, so cache it:
 // useSyncExternalStore needs a stable snapshot between changes.
 let snapshot = lovia.state;
 
 function subscribe(onChange: () => void): () => void {
-  const offs = STATE_EVENTS.map((event) =>
-    lovia.on(event, () => {
-      snapshot = lovia.state;
-      onChange();
-    }),
-  );
-  return () => offs.forEach((off) => off());
+  return lovia.on('state', (state) => {
+    snapshot = state;
+    onChange();
+  });
 }
 
 /** The page's state (chat on screen, agent, theme, busy, …), kept current. */
